@@ -6,7 +6,7 @@ router.post('/sign-up', (req,res) => {
   res.send('Post /api/auth/sign-up response');
     
 });
-router.post('/sign-in', (req,res) => {
+router.get('/sign-in', (req,res) => {
   res.send('Post /api/auth/sign-in response');
     
 });
