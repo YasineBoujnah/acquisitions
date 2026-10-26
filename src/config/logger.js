@@ -1,6 +1,7 @@
 import winston from 'winston';
 
-const transports = process.env.NODE_ENV === 'production'
+const isServerless = process.env.VERCEL === '1';
+const transports = process.env.NODE_ENV === 'production' || isServerless
   ? [new winston.transports.Console()]
   : [
     new winston.transports.File({ filename: 'logs/error.log', level: 'error' }),
@@ -22,7 +23,7 @@ const logger = winston.createLogger({
 // If we're not in production then log to the `console` with the format:
 // `${info.level}: ${info.message} JSON.stringify({ ...rest }) `
 //
-if (process.env.NODE_ENV !== 'production') {
+if (process.env.NODE_ENV !== 'production' && !isServerless) {
   logger.add(new winston.transports.Console({
     format: winston.format.combine(
       winston.format.colorize(),
