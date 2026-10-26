@@ -1,4 +1,11 @@
-import winston from'winston';
+import winston from 'winston';
+
+const transports = process.env.NODE_ENV === 'production'
+  ? [new winston.transports.Console()]
+  : [
+    new winston.transports.File({ filename: 'logs/error.log', level: 'error' }),
+    new winston.transports.File({ filename: 'logs/combined.log' }),
+  ];
 
 const logger = winston.createLogger({
   level: process.env.LOG_LEVEL || 'info',
@@ -8,11 +15,7 @@ const logger = winston.createLogger({
     winston.format.json()
   ),
   defaultMeta: { service: 'acquisitions' },
-  transports: [
-    
-    new winston.transports.File({ filename: 'logs/error.log', level: 'error' }),
-    new winston.transports.File({ filename: 'logs/combined.log' }),
-  ],
+  transports,
 });
 
 //
